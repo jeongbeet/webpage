@@ -20,6 +20,9 @@ const setMenu = (open) => {
     hamburger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
 };
 
+// HTML에 onclick을 쓰면 태그에 클릭 처리 코드가 들어갑니다.
+// addEventListener로 이벤트 연결을 JS로 분리하면 같은 클릭에 여러 함수를 독립적으로 등록할 수 있습니다.
+// 버튼은 setMenu로 열고 닫으며, 바깥 클릭과 Esc 키도 setMenu(false)를 재사용합니다.
 hamburger.addEventListener('click', (event) => {
     const open = !navMenu.classList.contains('active');
     setMenu(open);
@@ -188,6 +191,9 @@ const createCard = ({ name, description, language }) => {
     return card;
 };
 
+// 지역 변수 response는 요청 한 번에 쓰고, 상태 변수 projectState는 다음 갱신까지 화면에 필요한 값을 기억합니다.
+// status와 repos를 함께 갱신하면 오류나 재시도 때 이전 목록이 남지 않습니다.
+// 상태 변경은 setProjectState, 화면 표시는 renderProjects가 맡아 요청과 표시 로직을 따로 수정할 수 있습니다.
 let projectState = { status: 'loading', repos: [] };
 
 const renderProjects = () => {

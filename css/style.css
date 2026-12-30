@@ -97,6 +97,7 @@ button { background: none; border: none; cursor: pointer; }
     box-shadow: 0 1px 0 var(--line), var(--shadow);
     backdrop-filter: blur(16px);
 }
+/* 메뉴는 한 방향으로 정렬하므로 Flexbox로 로고와 버튼 묶음을 한 줄 양 끝에 두고 세로 중심을 맞춥니다. */
 .nav, .logo, .nav-buttons, .nav-buttons a, .nav-buttons button {
     display: flex;
     align-items: center;
@@ -313,6 +314,7 @@ button { background: none; border: none; cursor: pointer; }
 }
 .text-link .icon { width: 17px; height: 17px; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+/* 카드 목록은 행과 열을 함께 맞춰야 하므로 Grid를 사용합니다. 768px부터 다음 행도 같은 두 열을 따릅니다. */
 .project-list { display: grid; gap: 20px; }
 .card {
     display: flex;
@@ -434,6 +436,7 @@ input:focus, textarea:focus { outline: 0; border-color: var(--color-primary); bo
 .reveal:focus-within, .reveal:target { opacity: 1; transform: none; }
 
 /* 10. 태블릿에서 펼친 메뉴와 2열 배치 */
+/* 모바일 우선으로 좁은 화면의 가로 넘침을 줄이고, 넓은 화면에서는 min-width로 바뀌는 규칙만 추가합니다. */
 @media (min-width: 768px) {
     :root { --nav-height: 82px; }
     .nav { position: relative; }
